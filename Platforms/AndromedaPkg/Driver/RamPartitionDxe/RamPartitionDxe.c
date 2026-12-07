@@ -238,12 +238,14 @@ RamPartitionDxeInitialize(
 
     // Update the first low DDR region.
     if (RamPartitionEntries[i].Base == GENERIC_RAM_BASE) {
-      MemoryDescriptorEx[0].Length =
-          RamPartitionEntries[i].AvailableLength + GENERIC_RAM_BASE - MemoryDescriptorEx[0].Address;
-      SpiltAndAddRamPartitions(
-          MemoryDescriptorEx[0].Address, MemoryDescriptorEx[0].Length,
-          MemoryDescriptorEx[0].ArmAttributes,
-          MemoryDescriptorEx[0].MemoryType);
+      if ((RamPartitionEntries[i].AvailableLength + GENERIC_RAM_BASE) > MemoryDescriptorEx[0].Address) {
+        MemoryDescriptorEx[0].Length =
+            RamPartitionEntries[i].AvailableLength + GENERIC_RAM_BASE - MemoryDescriptorEx[0].Address;
+        SpiltAndAddRamPartitions(
+            MemoryDescriptorEx[0].Address, MemoryDescriptorEx[0].Length,
+            MemoryDescriptorEx[0].ArmAttributes,
+            MemoryDescriptorEx[0].MemoryType);
+      }
       continue;
     }
 
