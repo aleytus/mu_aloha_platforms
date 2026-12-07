@@ -291,6 +291,7 @@ sudo docker run -v $(pwd):/build/ -it mu:v1
 | Device                               | Target name            | DSDT Support    | Contributors                                       |
 |--------------------------------------|------------------------|-----------------|----------------------------------------------------|
 | Oneplus 11 5G                        | oneplus-salami         | ❌              | None                                               |
+| Oneplus Ace 3                        | oneplus-aston          | ✅              | [aleytus](https://github.com/aleytus)              |
 
 #### Xiaomi Devices
 
