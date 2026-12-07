@@ -18,6 +18,8 @@
 
 #include <Library/FrameBufferSerialPortLib.h>
 
+#include <Library/TimerLib.h>
+
 ARM_MEMORY_REGION_DESCRIPTOR_EX DisplayMemoryRegion;
 
 FBCON_POSITION* p_Position = NULL;
@@ -147,6 +149,8 @@ newline:
   p_Position->y += scale_factor;
   p_Position->x = 0;
   if (p_Position->y >= m_MaxPosition.y - scale_factor) {
+    // Даем 3 секунды прочитать заполненный экран перед его очисткой!
+    MicroSecondDelay(3000000); 
     ResetFb();
     FbConFlush();
     p_Position->y = 0;
@@ -157,6 +161,8 @@ newline:
   }
   else {
     FbConFlush();
+    // Пауза 100 мс после каждой строки (можно увеличить до 300000 = 0.3 сек)
+    MicroSecondDelay(100000); 
     if (intstate)
       ArmEnableInterrupts();
   }
